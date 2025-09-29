@@ -28,7 +28,7 @@ class HevyClient:
     def get_all_workouts_since(self, last_updated):
         endpoint = "/v1/workouts/events"
         response = self.HTTP_CLIENT.get(endpoint, {"since": last_updated})
-        if response["events"] is None:
+        if "events" not in response:
             return []
         return response["events"]
 
